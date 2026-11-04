@@ -154,7 +154,7 @@ flutter run
 
 <br/>
 
-**Sviluppato da [Enzo Pio Cundari](https://github.com/) — 2026**
+**Sviluppato da [Enzo Pio Cundari](https://github.com/cundari-sys) — 2026**
 
 <sub>⭐ Se UniTrack ti ispira, lascia una stella al repository ⭐</sub>
 
