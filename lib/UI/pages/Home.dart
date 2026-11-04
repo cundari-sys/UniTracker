@@ -31,6 +31,15 @@ class Home extends ConsumerWidget {
                       children: [
                           const Icon(CupertinoIcons.house_fill, color: Color.fromARGB(255, 17, 231, 231), size: 28),
                           const SizedBox(width: 10),
+                          Container(
+                            height: 24,
+                            width: 1.5,
+                            margin: const EdgeInsets.symmetric(horizontal: 12),
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
                           Text(
                             'Bentornato, ${model.nomestudente ?? "Studente"}',
                             style: TextStyle(

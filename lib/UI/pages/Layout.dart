@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:curved_navigation_bar_pro/curved_navigation_bar_pro.dart';
 import 'Home.dart';
+import 'Esami.dart';
 
 class Layout extends StatefulWidget {
   const Layout({super.key});
@@ -23,16 +24,7 @@ class _LayoutState extends State<Layout> {
   @override
   Widget build(BuildContext context) {
     final List<Widget> bottomBarPages = [
-      Center(
-        child: Text(
-          '🔍 Storico Esami', 
-          style: TextStyle(
-            fontSize: 24, 
-            fontWeight: FontWeight.bold, 
-            color: Theme.of(context).colorScheme.onSurface, 
-          ),
-        ),
-      ),
+      const Esami(),
       const Home(), // Indice 1
       Center(
         child: Text(

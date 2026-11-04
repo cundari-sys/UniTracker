@@ -37,8 +37,10 @@ class Model extends ChangeNotifier {
   List<Exam> get esamiPrimoAnno => _esamiFittizi.where((e) => e.anno == 1).toList();
   List<Exam> get esamiSecondoAnno => _esamiFittizi.where((e) => e.anno == 2).toList();
   List<Exam> get esamiTerzoAnno => _esamiFittizi.where((e) => e.anno == 3).toList();
+  
 
   List<Exam> esamiPerAnno(int anno) {
+    if(anno == 0) return esami;
     return _esamiFittizi.where((e) => e.anno == anno).toList();
   }
 

@@ -20,6 +20,7 @@ dependencies:
   # Dipendenze Riverpod (State Management & Annotazioni)
   flutter_riverpod: ^3.4.3
   riverpod_annotation: ^4.0.7
+  flutter_slidable: ^5.2.0
 
 dev_dependencies:
   flutter_test:
