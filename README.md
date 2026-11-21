@@ -67,19 +67,36 @@ Niente fogli Excel, niente calcoli a mano prima di ogni appello. Inserisci un vo
 
 ## 🎬 &nbsp;Showcase
 
-<sub>Screenshot reali dell'app, in modalità scura.</sub>
+<sub>Le schermate dell'app, ricostruite in vettoriale: nitide a ogni risoluzione, con glow e anello CFU animati.</sub>
 
 <br/><br/>
 
 <table>
   <tr>
-    <td align="center"><img src="assets/screenshots/home.png" width="250" alt="Home – dashboard con CFU, media e proiezione"/><br/><sub><b>🏠 Home</b><br/>CFU, media e voto proiettato</sub></td>
-    <td align="center"><img src="assets/screenshots/exams.png" width="250" alt="Elenco esami diviso per anno"/><br/><sub><b>📜 Esami</b><br/>Storico filtrabile per anno</sub></td>
-    <td align="center"><img src="assets/screenshots/add-exam.png" width="250" alt="Form di inserimento nuovo esame"/><br/><sub><b>➕ Nuovo esame</b><br/>Bottom sheet in stile Cupertino</sub></td>
+    <td align="center"><img src="assets/screen-home.svg" width="250" alt="Home – dashboard con CFU, media e proiezione"/><br/><sub><b>🏠 Home</b><br/>CFU, media e voto proiettato</sub></td>
+    <td align="center"><img src="assets/screen-exams.svg" width="250" alt="Elenco esami diviso per anno"/><br/><sub><b>📜 Esami</b><br/>Storico filtrabile per anno</sub></td>
+    <td align="center"><img src="assets/screen-add-exam.svg" width="250" alt="Form di inserimento nuovo esame"/><br/><sub><b>➕ Nuovo esame</b><br/>Bottom sheet in stile Cupertino</sub></td>
   </tr>
 </table>
 
 </div>
+
+<details>
+<summary><b>📸 Screenshot originali dal dispositivo</b></summary>
+
+<br/>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><img src="assets/screenshots/home.png" width="220" alt="Screenshot Home"/></td>
+    <td align="center"><img src="assets/screenshots/exams.png" width="220" alt="Screenshot Esami"/></td>
+    <td align="center"><img src="assets/screenshots/add-exam.png" width="220" alt="Screenshot Nuovo esame"/></td>
+  </tr>
+</table>
+</div>
+
+</details>
 
 <details>
 <summary><b>🎞️ Altre anteprime animate (concept vettoriali)</b></summary>
@@ -94,7 +111,7 @@ Niente fogli Excel, niente calcoli a mano prima di ogni appello. Inserisci un vo
     <td align="center"><img src="assets/screen-wave-nav.svg" width="220" alt="Wave Navigation Bar"/><br/><sub><b>🌊 Wave Nav</b></sub></td>
   </tr>
 </table>
-<sub>Micro-animazioni vettoriali: swipe, slider, glow e wave in loop.</sub>
+<sub>Concept di schermate non ancora sostituite da screenshot reali.</sub>
 </div>
 
 </details>
