@@ -73,9 +73,9 @@ Niente fogli Excel, niente calcoli a mano prima di ogni appello. Inserisci un vo
 
 <table>
   <tr>
-    <td align="center"><img src="assets/screen-home.svg" width="250" alt="Home – dashboard con CFU, media e proiezione"/><br/><sub><b>🏠 Home</b><br/>CFU, media e voto proiettato</sub></td>
-    <td align="center"><img src="assets/screen-exams.svg" width="250" alt="Elenco esami diviso per anno"/><br/><sub><b>📜 Esami</b><br/>Storico filtrabile per anno</sub></td>
-    <td align="center"><img src="assets/screen-add-exam.svg" width="250" alt="Form di inserimento nuovo esame"/><br/><sub><b>➕ Nuovo esame</b><br/>Bottom sheet in stile Cupertino</sub></td>
+    <td align="center"><img src="assets/screenshots/screen-home.svg" width="250" alt="Home – dashboard con CFU, media e proiezione"/><br/><sub><b>🏠 Home</b><br/>CFU, media e voto proiettato</sub></td>
+    <td align="center"><img src="assets/screenshots/screen-exams.svg" width="250" alt="Elenco esami diviso per anno"/><br/><sub><b>📜 Esami</b><br/>Storico filtrabile per anno</sub></td>
+    <td align="center"><img src="assets/screenshots/screen-add-exam.svg" width="250" alt="Form di inserimento nuovo esame"/><br/><sub><b>➕ Nuovo esame</b><br/>Bottom sheet in stile Cupertino</sub></td>
   </tr>
 </table>
 
