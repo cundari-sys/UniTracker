@@ -1,8 +1,10 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:unitrack/model/Model.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:unitrack/UI/DialogBox/ExamDialog.dart';
+
 
 class ExamList extends ConsumerWidget {
   final int anno;
@@ -10,7 +12,7 @@ class ExamList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final model = ref.watch(modelProvider);
+      final model = ref.watch(modelProvider);
     final esami = model.esamiPerAnno(anno);
 
     final onSurfaceColor = Theme.of(context).colorScheme.onSurface;
@@ -113,7 +115,12 @@ class ExamList extends ConsumerWidget {
                 ),
                 children: [
                   SlidableAction(
-                    onPressed: (context) {}, 
+                    onPressed: (context) {
+                      showDialog(
+                        context: context,
+                        builder: (context) => Examdialog(id: esame.id),
+                      );
+                    },
                     backgroundColor: Colors.blueAccent.shade400,
                     foregroundColor: Colors.white,
                     icon: CupertinoIcons.pencil,

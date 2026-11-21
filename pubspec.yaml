@@ -1,6 +1,6 @@
 name: unitrack
 description: "A new Flutter project."
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: 'none'
 
 version: 1.0.0+1
 
@@ -10,29 +10,46 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  
-  shared_preferences: ^2.3.5 # <-- Aggiungi questo
 
-  # Dipendenze UI e Icone
-  cupertino_icons: ^1.0.8
-  curved_navigation_bar_pro: ^2.2.1
-
-  # Dipendenze Riverpod (State Management & Annotazioni)
+  # Persistenza e stato
+  shared_preferences: ^2.3.5
   flutter_riverpod: ^3.4.3
   riverpod_annotation: ^4.0.7
+
+  # UI, navigazione e gesti
+  cupertino_icons: ^1.0.8
+  curved_navigation_bar_pro: ^2.2.1
   flutter_slidable: ^5.2.0
+  flutter_native_splash: ^2.4.8
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-
-  # Generatori di codice (Indispensabili per @riverpod e i file .g.dart)
+  flutter_launcher_icons: ^0.13.1
   build_runner: ^2.4.14
   riverpod_generator: ^4.0.9
 
 flutter:
   uses-material-design: true
 
-  # assets:
-  #   - images/a_dot_burr.jpeg
+  assets:
+    - assets/icon/
+
+flutter_launcher_icons:
+  image_path: "assets/icon/AppIcon-1024.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+
+flutter_native_splash:
+  color: "#F8FAFC"
+  color_dark: "#090D16"
+  image: "assets/icon/AppIcon-1024.png"
+  android: true
+  ios: true
+
+  android_12:
+    color: "#F8FAFC"
+    color_dark: "#090D16"
+    image: "assets/icon/AppIcon-1024.png"

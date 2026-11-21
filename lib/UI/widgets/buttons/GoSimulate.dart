@@ -1,45 +1,78 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:unitrack/model/managers/shared_preferences/themeModeNotifier.dart';
 import 'package:unitrack/model/Model.dart';
 
 class GoSimulate extends ConsumerWidget {
-  const GoSimulate({super.key});
+  final VoidCallback? onPressed;
+
+  const GoSimulate({super.key, this.onPressed});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentThemeMode = ref.watch(themeModeProvider);
     final isSession = ref.watch(modelProvider).isSession;
-    
-    final baseColor = currentThemeMode == ThemeMode.dark 
-        ? const Color(0xFFD500F9) 
+
+    final baseColor = currentThemeMode == ThemeMode.dark
+        ? const Color(0xFFD500F9)
         : const Color(0xFF651FFF);
 
+    final effectiveColor =
+        isSession ? baseColor : baseColor.withValues(alpha: 0.45);
+
     return Center(
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(100),
-          boxShadow: isSession 
-              ? [
-                  BoxShadow(
-                    color: baseColor.withValues(alpha: 0.9), 
-                    blurRadius: 35, 
-                    spreadRadius: 6, 
-                    offset: const Offset(0, 0), 
-                  )
-                ]
-              : [],
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          minWidth: 220,
+          maxWidth: 360,
         ),
-        child: ElevatedButton.icon(
-          onPressed: () {},
-          icon: const Icon(CupertinoIcons.wand_stars),
-          label: const Text('Simula'),
-          style: ElevatedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 120, vertical: 45), 
-            minimumSize: const Size(200, 50), 
-            backgroundColor: isSession ? baseColor : baseColor.withValues(alpha: 0.4),
-            elevation: 0,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(100),
+            boxShadow: isSession
+                ? [
+                    BoxShadow(
+                      color: baseColor.withValues(alpha: 0.48),
+                      blurRadius: 12,
+                      spreadRadius: 1,
+                      offset: Offset.zero,
+                    ),
+                    BoxShadow(
+                      color: baseColor.withValues(alpha: 0.78),
+                      blurRadius: 32,
+                      spreadRadius: 4,
+                      offset: Offset.zero,
+                    ),
+                  ]
+                : const [],
+          ),
+          child: ElevatedButton.icon(
+            onPressed: onPressed ?? () {},
+            icon: const Icon(CupertinoIcons.wand_stars, size: 22),
+            label: const Text(
+              'Simula',
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: effectiveColor,
+              foregroundColor: Colors.white,
+              disabledBackgroundColor: baseColor.withValues(alpha: 0.35),
+              disabledForegroundColor: Colors.white.withValues(alpha: 0.7),
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 22),
+              minimumSize: const Size(220, 60),
+              elevation: 0,
+              shadowColor: Colors.transparent,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(100),
+              ),
+            ),
           ),
         ),
       ),

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'objects/exam.dart';
+import 'package:unitrack/model/objects/exam.dart';
 import 'utility/cfu_media_proiezione.dart'; 
 import 'package:unitrack/model/managers/shared_preferences/UserName.dart';
 import 'package:unitrack/model/Context/light.dart';
@@ -81,6 +81,38 @@ class Model extends ChangeNotifier {
     }
   }
 
+  void aggiungiEsame(Exam esame) {
+    _esamiFittizi.add(esame);
+      notifyListeners();
+    
+  }
+
+  Exam? getEsame(String key) {
+    final index = _esamiFittizi.indexWhere((e) => e.id == key);
+    if (index != -1) {
+      return _esamiFittizi[index];
+    }
+    return null;
+  }
+  
+  DateTime? parseData(String raw) {
+    final testo = raw.trim();
+    if (testo.isEmpty) return null;
+
+    // Supporta formato gg/mm/aaaa
+    final partiSlash = testo.split('/');
+    if (partiSlash.length == 3) {
+      final g = int.tryParse(partiSlash[0]);
+      final m = int.tryParse(partiSlash[1]);
+      final a = int.tryParse(partiSlash[2]);
+      if (g != null && m != null && a != null) {
+        return DateTime(a, m, g);
+      }
+    }
+
+    // Fallback per formato ISO (es. 2026-11-21)
+    return DateTime.tryParse(testo);
+  }
   bool get isSession => Light.instance.isSession;
 } 
 
