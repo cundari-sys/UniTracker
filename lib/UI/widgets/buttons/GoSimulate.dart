@@ -6,8 +6,13 @@ import 'package:unitrack/model/Model.dart';
 
 class GoSimulate extends ConsumerWidget {
   final VoidCallback? onPressed;
+  final int simulazioneTabIndex;
 
-  const GoSimulate({super.key, this.onPressed});
+  const GoSimulate({
+    super.key,
+    this.onPressed,
+    this.simulazioneTabIndex = 2, // Indice della tab Simulazione nella barra a onde
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,7 +53,10 @@ class GoSimulate extends ConsumerWidget {
                 : const [],
           ),
           child: ElevatedButton.icon(
-            onPressed: onPressed ?? () {},
+            onPressed: onPressed ??
+                () {
+                  ref.read(navIndexProvider.notifier).state = simulazioneTabIndex;
+                },
             icon: const Icon(CupertinoIcons.wand_stars, size: 22),
             label: const Text(
               'Simula',

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/legacy.dart';
+import 'package:unitrack/model/objects/Simulazione.dart';
 import 'package:unitrack/model/objects/exam.dart';
+import 'package:unitrack/model/utility/AcademicCalculator.dart';
 import 'utility/cfu_media_proiezione.dart'; 
 import 'package:unitrack/model/managers/shared_preferences/UserName.dart';
 import 'package:unitrack/model/Context/light.dart';
@@ -112,10 +114,29 @@ class Model extends ChangeNotifier {
 
     // Fallback per formato ISO (es. 2026-11-21)
     return DateTime.tryParse(testo);
+    
   }
   bool get isSession => Light.instance.isSession;
+
+  SimulazioneEsito calcolaSimulazioneEsame(int voto,int cfu,bool lode){
+  final esameSimulato = Exam(
+      id: 'simulated_exam',
+      nome: 'Esame simulato',
+      cfu: cfu,
+      voto: voto,
+      lode: voto == 30 && lode,
+      superato: true,
+      anno: 3,
+    );
+
+    return AcademicCalculatorSim.simulazione(esameSimulato, esami,mediaPonderata,getProiezioneLaurea());
+}
 } 
+
+
 
 final modelProvider = ChangeNotifierProvider<Model>((ref) {
   return Model.instance;
 });
+
+final navIndexProvider = StateProvider<int>((ref) => 1);

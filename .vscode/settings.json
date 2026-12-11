@@ -1,3 +1,5 @@
 {
-    "java.configuration.updateBuildConfiguration": "interactive"
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.compile.nullAnalysis.mode": "disabled",
+    "cmake.sourceDirectory": "/Users/enzo/Documents/01 Project/UniTrack/linux"
 }
