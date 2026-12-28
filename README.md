@@ -19,7 +19,6 @@
 
 <img src="https://img.shields.io/badge/Glassmorphism-00F0FF?style=flat-square&labelColor=0A0A0F" alt="Glassmorphism"/>
 <img src="https://img.shields.io/badge/Dark%20%2F%20Light-8B5CF6?style=flat-square&labelColor=0A0A0F" alt="Dark Light"/>
-<img src="https://img.shields.io/badge/i18n-IT%20%7C%20EN-39FF14?style=flat-square&labelColor=0A0A0F" alt="i18n"/>
 <img src="https://img.shields.io/badge/Offline--First-FF9F0A?style=flat-square&labelColor=0A0A0F" alt="Offline First"/>
 <img src="https://img.shields.io/badge/Made%20for-Computer%20Engineering-FF2D95?style=flat-square&labelColor=0A0A0F" alt="Made for Computer Engineering"/>
 
@@ -169,9 +168,9 @@ Il cuore di UniTrack. Scegli un **voto ipotetico** e premi **Simula** per vedere
 
 <div align="center">
 
-| 🔴 | 🟠 | 🔵 | 🟢 |
-|:-:|:-:|:-:|:-:|
-| media bassa | media discreta | media buona | media alta |
+| 🔴 | 🟠 | 🟢 |
+|:-:|:-:|:-:|
+| media sotto 24 | media da 24 | media da 27 |
 
 </div>
 
@@ -259,27 +258,24 @@ Le superfici usano **glassmorphism** (card traslucide con bordo luminoso e blur)
 
 <div align="center">
 
-## 🏛️ &nbsp;Architettura Pulita
+## 🏛️ &nbsp;Architettura
 
-<sub>Separazione netta delle responsabilità secondo il pattern <b>MVC</b>, con stato reattivo gestito da Riverpod.</sub>
+<sub>Interfaccia, stato, calcoli e dati sono separati. Un unico <b>Model</b> (<code>ChangeNotifier</code>) è osservato tramite Riverpod.</sub>
 
 </div>
 
 ```mermaid
 flowchart LR
-    V["🎨 View<br/>Flutter Widgets"] -- "intent utente" --> C["⚙️ Controller<br/>Riverpod Notifiers"]
-    C -- "stato reattivo" --> V
-    C <-- "CRUD" --> M["💾 Model<br/>SQLite Repository"]
-    style V fill:#0A0A0F,stroke:#00F0FF,color:#00F0FF
-    style C fill:#0A0A0F,stroke:#8B5CF6,color:#8B5CF6
-    style M fill:#0A0A0F,stroke:#39FF14,color:#39FF14
+    V["🎨 UI<br/>Flutter Widgets"] -- "azioni" --> S["⚙️ Model<br/>ChangeNotifier + Riverpod"]
+    S -- "stato reattivo" --> V
+    S <--> D["💾 Dati<br/>SQLite e SharedPreferences"]
 ```
 
 | Layer | Responsabilità | Tecnologia |
 |:--|:--|:--|
-| 🎨 **View** | UI Cupertino, Glassmorphism, animazioni, i18n | Flutter Widgets |
-| ⚙️ **Controller** | Logica di media, proiezione 110L, stato reattivo | Riverpod |
-| 💾 **Model** | Esami, CFU, anni accademici, persistenza offline | SQLite |
+| 🎨 **UI** | Pagine, widget, dialog, temi e animazioni | Flutter |
+| ⚙️ **Stato e logica** | Model, media, proiezione, simulazione | Riverpod, Dart |
+| 💾 **Dati** | Esami, nome utente e tema, in locale | SQLite, SharedPreferences |
 
 **Perché questa scelta?** Il database locale rende l'app istantanea e indipendente dalla rete, Riverpod fa sì che ogni modifica a un esame si rifletta subito in dashboard, media e proiezione senza ricaricare nulla.
 
