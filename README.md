@@ -3,7 +3,7 @@
 <img src="assets/banner.svg" alt="UniTrack" width="100%"/>
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=26&duration=3200&pause=900&color=00F0FF&center=true&vCenter=true&multiline=false&width=760&height=60&lines=Traccia+la+tua+carriera+accademica;Simula+il+tuo+voto+di+laurea+in+tempo+reale;Flutter+%C2%B7+Riverpod+%C2%B7+SQLite;Offline-first%2C+zero+account%2C+zero+tracker" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=26&duration=3200&pause=900&color=00F0FF&center=true&vCenter=true&multiline=false&width=760&height=60&lines=Traccia+la+tua+carriera+accademica;Simula+il+tuo+voto+di+laurea;Flutter+%C2%B7+Riverpod+%C2%B7+SQLite;Offline-first%2C+zero+account%2C+zero+tracker" alt="Typing SVG" />
 </a>
 
 <br/>
@@ -46,7 +46,7 @@
 
 </div>
 
-**UniTrack** è l'app che ogni studente universitario vorrebbe avere nel telefono: tiene il conto dei tuoi **esami**, dei **CFU** conquistati, della **media ponderata** e ti dice, in tempo reale, **a quale voto di laurea stai andando incontro**.
+**UniTrack** è l'app che ogni studente universitario vorrebbe avere nel telefono: tiene il conto dei tuoi **esami**, dei **CFU** conquistati, della **media ponderata** e ti mostra **a quale voto di laurea stai andando incontro**.
 
 Niente fogli Excel, niente calcoli a mano prima di ogni appello. Inserisci un voto e la dashboard si aggiorna all'istante. E se vuoi sapere *"cosa succede se prendo 28 all'esame di domani?"*, c'è il **simulatore**.
 
@@ -75,7 +75,7 @@ Niente fogli Excel, niente calcoli a mano prima di ogni appello. Inserisci un vo
   <tr>
     <td align="center"><img src="assets/screenshots/screen-home.svg" width="250" alt="Home – dashboard con CFU, media e proiezione"/><br/><sub><b>🏠 Home</b><br/>CFU, media e voto proiettato</sub></td>
     <td align="center"><img src="assets/screenshots/screen-exams.svg" width="250" alt="Elenco esami diviso per anno"/><br/><sub><b>📜 Esami</b><br/>Storico filtrabile per anno</sub></td>
-    <td align="center"><img src="assets/screenshots/screen-add-exam.svg" width="250" alt="Form di inserimento nuovo esame"/><br/><sub><b>➕ Nuovo esame</b><br/>Bottom sheet in stile Cupertino</sub></td>
+    <td align="center"><img src="assets/screenshots/screen-add-exam.svg" width="250" alt="Form di inserimento nuovo esame"/><br/><sub><b>➕ Nuovo esame</b><br/>Dialog centrato in stile Cupertino</sub></td>
   </tr>
 </table>
 
@@ -106,7 +106,7 @@ Niente fogli Excel, niente calcoli a mano prima di ogni appello. Inserisci un vo
 <div align="center">
 <table>
   <tr>
-    <td align="center"><img src="assets/screen-simulator.svg" width="220" alt="Simulatore di Laurea"/><br/><sub><b>🎓 Simulatore Live</b></sub></td>
+    <td align="center"><img src="assets/screen-simulator.svg" width="220" alt="Simulatore di Laurea"/><br/><sub><b>🎓 Simulatore di Laurea</b></sub></td>
     <td align="center"><img src="assets/screen-history.svg" width="220" alt="Swipe sullo storico"/><br/><sub><b>👆 Swipe Storico</b></sub></td>
     <td align="center"><img src="assets/screen-wave-nav.svg" width="220" alt="Wave Navigation Bar"/><br/><sub><b>🌊 Wave Nav</b></sub></td>
   </tr>
@@ -151,7 +151,7 @@ Scorrendo una card a sinistra o a destra puoi **eliminare** 🔴 oppure **modifi
 
 ### ➕ &nbsp;Nuovo esame: inserimento in pochi tocchi
 
-Un **bottom sheet** in stile iOS scorre dal basso con campi nativi e icone dedicate:
+Un **dialog centrato** in stile iOS con campi nativi e icone dedicate:
 
 | Campo | Descrizione |
 |:--|:--|
@@ -165,13 +165,13 @@ Un **bottom sheet** in stile iOS scorre dal basso con campi nativi e icone dedic
 
 ### 🎓 &nbsp;Simulatore di laurea
 
-Il cuore di UniTrack. Scegli un **voto ipotetico** con lo slider e osserva come cambiano **media** e **voto proiettato**. L'anello di proiezione vira dinamicamente di colore in base all'impatto:
+Il cuore di UniTrack. Scegli un **voto ipotetico** e premi **Simula** per vedere come cambiano **media** e **voto proiettato**. L'anello di proiezione vira di colore in base al valore della media:
 
 <div align="center">
 
 | 🔴 | 🟠 | 🔵 | 🟢 |
 |:-:|:-:|:-:|:-:|
-| peggiora la media | impatto contenuto | neutro / stabile | migliora media e 110L |
+| media bassa | media discreta | media buona | media alta |
 
 </div>
 
@@ -193,7 +193,7 @@ Il cuore di UniTrack. Scegli un **voto ipotetico** con lo slider e osserva come 
     </td>
     <td width="33%" valign="top">
       <h3>🟢 Smart Session UI</h3>
-      <p>Riconosce il <b>periodo d'esami</b> e accende i pulsanti d'azione con un <b>green-glow neon</b> quando la sessione è attiva.</p>
+      <p>Pulsante <b>Simula</b> evidenziato con un <b>glow viola/indaco</b> e animazioni dedicate.</p>
     </td>
     <td width="33%" valign="top">
       <h3>📜 Storico Interattivo</h3>
@@ -203,11 +203,11 @@ Il cuore di UniTrack. Scegli un **voto ipotetico** con lo slider e osserva come 
   <tr>
     <td width="33%" valign="top">
       <h3>🍏 Voti "Cupertino Style"</h3>
-      <p><b>Bottom Sheet</b> dal basso con toggle switch interattivi e campi di input nativi iOS.</p>
+      <p><b>Dialog centrato</b> con toggle switch interattivi e campi di input nativi iOS.</p>
     </td>
     <td width="33%" valign="top">
       <h3>🎓 Simulatore di Laurea Live</h3>
-      <p>Slider interattivo: l'anello di proiezione vira dinamicamente tra 🔴 🟠 🔵 🟢 in base all'impatto del nuovo voto su <b>media</b> e <b>110L</b>.</p>
+      <p>Scegli il voto e premi <b>Simula</b>: l'anello di proiezione vira tra 🔴 🟠 🔵 🟢 in base al valore della <b>media</b>.</p>
     </td>
     <td width="33%" valign="top">
       <h3>🌊 Wave Navigation Bar</h3>
@@ -217,11 +217,11 @@ Il cuore di UniTrack. Scegli un **voto ipotetico** con lo slider e osserva come 
   <tr>
     <td width="33%" valign="top">
       <h3>🌗 Dark / Light Dinamico</h3>
-      <p>Supporto totale ai temi di sistema con <b>palette semantiche</b> e ombreggiature morbide.</p>
+      <p>Scelta manuale tra <b>tema chiaro e scuro</b> con <b>palette semantiche</b> e ombreggiature morbide.</p>
     </td>
     <td width="33%" valign="top">
-      <h3>🌍 Multilingua Automatico</h3>
-      <p><b>i18n</b> istantaneo: <b>Italiano</b> o <b>English</b> in base alla lingua del dispositivo.</p>
+      <h3>🇮🇹 Interfaccia in Italiano</h3>
+      <p>L'app è interamente in <b>Italiano</b>, pensata per il sistema universitario italiano.</p>
     </td>
     <td width="33%" valign="top">
       <h3>💾 Persistenza Offline</h3>
@@ -246,8 +246,8 @@ Il cuore di UniTrack. Scegli un **voto ipotetico** con lo slider e osserva come 
 |:-:|:--|:-:|:--|
 | 🟦 | **Cyan neon** | `#00F0FF` | Accenti, anello CFU, scheda attiva |
 | 🟪 | **Viola** | `#8B5CF6` | Simulatore, azioni secondarie |
-| 🟩 | **Verde neon** | `#39FF14` | Esito positivo, sessione d'esami attiva |
-| 🟧 | **Arancio** | `#FF9F0A` | Impatto contenuto sulla proiezione |
+| 🟩 | **Verde neon** | `#39FF14` | Esito positivo / media alta |
+| 🟧 | **Arancio** | `#FF9F0A` | Media discreta |
 | 🟥 | **Magenta** | `#FF2D95` | Elementi di enfasi |
 | ⬛ | **Nero profondo** | `#0A0A0F` | Sfondo e superfici |
 
@@ -300,7 +300,7 @@ flutter pub get
 flutter run
 ```
 
-<sub>💡 Per provare la modalità chiara o l'altra lingua basta cambiare il tema o la lingua di sistema del dispositivo.</sub>
+<sub>💡 Puoi passare dalla modalità chiara a quella scura direttamente dalle impostazioni dell'app. L'interfaccia è attualmente disponibile solo in italiano.</sub>
 
 ---
 
