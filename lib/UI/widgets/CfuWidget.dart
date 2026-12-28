@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:unitrack/model/Model.dart';
-import 'package:unitrack/model/utility/constants.dart';
+import 'package:unitrack/model/utility/Constants.dart';
 
 class CfuCard extends ConsumerWidget {
   const CfuCard({super.key});

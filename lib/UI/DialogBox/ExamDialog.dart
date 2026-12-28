@@ -73,14 +73,23 @@ class _ExamState extends ConsumerState<Examdialog> {
 
     final DateTime? data = ref.read(modelProvider).parseData(_data.text);
 
-    if (nome.isEmpty || cfu == null || anno == null) return;
+    String? errore;
+    if (nome.isEmpty) {
+      errore = 'Inserisci il nome dell\'esame';
+    } else if (cfu == null || cfu < 1 || cfu > 30) {
+      errore = 'Inserisci i CFU, tra 1 e 30';
+    } else if (anno == null || anno < 1 || anno > 3) {
+      errore = 'Inserisci un anno tra 1 e 3';
+    } else if (_superato && (voto == null || voto < 18 || voto > 30)) {
+      errore = 'Inserisci un voto tra 18 e 30';
+    } else if (_data.text.trim().isNotEmpty && data == null) {
+      errore = 'Data non valida: usa gg/mm/aaaa';
+    }
 
-    if (_superato && (voto == null || voto < 18 || voto > 30)) {
+    if (errore != null) {
       showDialog(
         context: context,
-        builder: (_) => const AlertDialog(
-          content: Text('Inserisci un voto tra 18 e 30'),
-        ),
+        builder: (_) => AlertDialog(content: Text(errore!)),
       );
       return;
     }
@@ -88,8 +97,8 @@ class _ExamState extends ConsumerState<Examdialog> {
     final examDaSalvare = Exam(
       id: isEditing ? widget.id! : DateTime.now().millisecondsSinceEpoch.toString(),
       nome: nome,
-      cfu: cfu,
-      anno: anno,
+      cfu: cfu!,
+      anno: anno!,
       voto: voto,
       lode: lode,
       superato: _superato,

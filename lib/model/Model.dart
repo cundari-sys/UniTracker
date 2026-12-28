@@ -128,7 +128,9 @@ class Model extends ChangeNotifier {
       final m = int.tryParse(partiSlash[1]);
       final a = int.tryParse(partiSlash[2]);
       if (g != null && m != null && a != null) {
-        return DateTime(a, m, g);
+        final data = DateTime(a, m, g);
+        // DateTime accetta 31/02 e lo sposta a marzo: qui si rifiuta
+        return data.day == g && data.month == m ? data : null;
       }
     }
 
