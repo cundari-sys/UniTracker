@@ -10,6 +10,91 @@ class ExamList extends ConsumerWidget {
   final int anno;
   const ExamList({super.key, required this.anno});
 
+  Future<bool> _confermaEliminazione(BuildContext context, String nome) async {
+    return await showDialog<bool>(
+                      context: context,
+                      builder: (context) {
+                        final onSurface = Theme.of(context).colorScheme.onSurface;
+                        return AlertDialog(
+                          backgroundColor: Theme.of(context).colorScheme.surface,
+                          surfaceTintColor: Colors.transparent,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                          iconPadding: const EdgeInsets.only(top: 28, bottom: 16),
+                          icon: Container(
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: Colors.redAccent.withValues(alpha: 0.1),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(CupertinoIcons.trash, color: Colors.redAccent, size: 32),
+                          ),
+                          titlePadding: const EdgeInsets.symmetric(horizontal: 24),
+                          title: Text(
+                            'Elimina Esame',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 20, 
+                              fontWeight: FontWeight.w800, 
+                              letterSpacing: -0.5,
+                              color: onSurface,
+                            ),
+                          ),
+                          contentPadding: const EdgeInsets.only(top: 12, bottom: 28, left: 24, right: 24),
+                          content: Text(
+                            'Sei sicuro di voler rimuovere "$nome" dal libretto? Questa azione non può essere annullata.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: onSurface.withValues(alpha: 0.6),
+                              height: 1.3,
+                            ),
+                          ),
+                          actionsPadding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
+                          actionsAlignment: MainAxisAlignment.center,
+                          actions: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: TextButton(
+                                    style: TextButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(vertical: 14),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                    ),
+                                    onPressed: () => Navigator.pop(context, false),
+                                    child: Text(
+                                      'Annulla',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                        color: onSurface.withValues(alpha: 0.8),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: FilledButton(
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: Colors.redAccent,
+                                      padding: const EdgeInsets.symmetric(vertical: 14),
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                    ),
+                                    onPressed: () => Navigator.pop(context, true),
+                                    child: const Text(
+                                      'Elimina',
+                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        );
+                      },
+                    ) ?? false;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
       final model = ref.watch(modelProvider);
@@ -132,94 +217,15 @@ class ExamList extends ConsumerWidget {
                 motion: const ScrollMotion(),
                 dismissible: DismissiblePane(
                   onDismissed: () => ref.read(modelProvider).eliminaEsame(esame.id),
-                  confirmDismiss: () async {
-                    return await showDialog<bool>(
-                      context: context,
-                      builder: (context) {
-                        final onSurface = Theme.of(context).colorScheme.onSurface;
-                        return AlertDialog(
-                          backgroundColor: Theme.of(context).colorScheme.surface,
-                          surfaceTintColor: Colors.transparent,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-                          iconPadding: const EdgeInsets.only(top: 28, bottom: 16),
-                          icon: Container(
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: Colors.redAccent.withValues(alpha: 0.1),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(CupertinoIcons.trash, color: Colors.redAccent, size: 32),
-                          ),
-                          titlePadding: const EdgeInsets.symmetric(horizontal: 24),
-                          title: Text(
-                            'Elimina Esame',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 20, 
-                              fontWeight: FontWeight.w800, 
-                              letterSpacing: -0.5,
-                              color: onSurface,
-                            ),
-                          ),
-                          contentPadding: const EdgeInsets.only(top: 12, bottom: 28, left: 24, right: 24),
-                          content: Text(
-                            'Sei sicuro di voler rimuovere "${esame.nome}" dal libretto? Questa azione non può essere annullata.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 15,
-                              color: onSurface.withValues(alpha: 0.6),
-                              height: 1.3,
-                            ),
-                          ),
-                          actionsPadding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
-                          actionsAlignment: MainAxisAlignment.center,
-                          actions: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: TextButton(
-                                    style: TextButton.styleFrom(
-                                      padding: const EdgeInsets.symmetric(vertical: 14),
-                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                                    ),
-                                    onPressed: () => Navigator.pop(context, false),
-                                    child: Text(
-                                      'Annulla',
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        color: onSurface.withValues(alpha: 0.8),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: FilledButton(
-                                    style: FilledButton.styleFrom(
-                                      backgroundColor: Colors.redAccent,
-                                      padding: const EdgeInsets.symmetric(vertical: 14),
-                                      elevation: 0,
-                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                                    ),
-                                    onPressed: () => Navigator.pop(context, true),
-                                    child: const Text(
-                                      'Elimina',
-                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        );
-                      },
-                    ) ?? false;
-                  },
+                  confirmDismiss: () => _confermaEliminazione(context, esame.nome),
                 ),
                 children: [
                   SlidableAction(
-                    onPressed: (context) {},
+                    onPressed: (_) async {
+                      if (await _confermaEliminazione(context, esame.nome)) {
+                        ref.read(modelProvider).eliminaEsame(esame.id);
+                      }
+                    },
                     backgroundColor: Colors.redAccent.shade400,
                     foregroundColor: Colors.white,
                     icon: CupertinoIcons.trash,

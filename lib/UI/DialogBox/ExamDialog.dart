@@ -75,6 +75,16 @@ class _ExamState extends ConsumerState<Examdialog> {
 
     if (nome.isEmpty || cfu == null || anno == null) return;
 
+    if (_superato && (voto == null || voto < 18 || voto > 30)) {
+      showDialog(
+        context: context,
+        builder: (_) => const AlertDialog(
+          content: Text('Inserisci un voto tra 18 e 30'),
+        ),
+      );
+      return;
+    }
+
     final examDaSalvare = Exam(
       id: isEditing ? widget.id! : DateTime.now().millisecondsSinceEpoch.toString(),
       nome: nome,

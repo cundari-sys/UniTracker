@@ -1,3 +1,4 @@
+import 'dart:math';
 class AcademicCalculator {
   
   static int calcolaCfuTotali(List<dynamic> esami) {
@@ -27,6 +28,6 @@ class AcademicCalculator {
     int numeroLodi = esami.where((e) => e.superato && (e.lode ?? false)).length;
     double bonusLodi = numeroLodi * 0.5;
 
-    return baseLaurea + bonusLodi;
+    return min(baseLaurea + bonusLodi, 110.0);
   }
 }
