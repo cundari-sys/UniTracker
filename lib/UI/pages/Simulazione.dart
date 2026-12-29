@@ -107,15 +107,60 @@ class _SimulazioneState extends ConsumerState<Simulazione> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: Text(
-          'Simulazione',
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            color: textColor,
-            letterSpacing: -0.3,
-          ),
+        title: Builder(
+          builder: (context) {
+            final isDark = Theme.of(context).brightness == Brightness.dark;
+            return Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        const Color(0xFF00D2FF).withValues(alpha: isDark ? 0.28 : 0.24),
+                        const Color(0xFF0088FF).withValues(alpha: isDark ? 0.14 : 0.10),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: const Color(0xFF00D2FF).withValues(alpha: isDark ? 0.55 : 0.45),
+                      width: 1.2,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF00B8FF).withValues(alpha: isDark ? 0.24 : 0.18),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Icon(
+                    Icons.science_rounded,
+                    size: 20,
+                    color: isDark ? const Color(0xFF38E0FF) : const Color(0xFF0099CC),
+                  ),
+                ),
+                const SizedBox(width: 11),
+                Text(
+                  'Simulazione',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.6,
+                    color: isDark ? const Color(0xFFF3F6FA) : const Color(0xFF11151C),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
-        centerTitle: true,
+        centerTitle: false,
+        titleSpacing: 16,
+        scrolledUnderElevation: 0,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
