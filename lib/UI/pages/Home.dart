@@ -8,11 +8,16 @@ import '../widgets/buttons/AddExamBt.dart';
 import '../widgets/buttons/GoSimulate.dart';
 import 'package:unitrack/UI/DialogBox/NameBox.dart';
 
-class Home extends ConsumerWidget {
+class Home extends ConsumerStatefulWidget {
   const Home({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<Home> createState() => _HomeState();
+}
+
+class _HomeState extends ConsumerState<Home> {
+  @override
+  Widget build(BuildContext context) {
     final model = ref.watch(modelProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
